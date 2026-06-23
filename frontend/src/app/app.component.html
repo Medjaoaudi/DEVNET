@@ -1,0 +1,17 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" [routerLink]="authService.isLoggedIn() ? '/patients' : '/login'">
+      {{ title }}
+    </a>
+    <div class="navbar-nav ms-auto" *ngIf="authService.isLoggedIn()">
+      <span class="nav-link disabled text-light">Role: {{ authService.getRole() }}</span>
+      <a class="nav-link" routerLink="/patients" routerLinkActive="active">Patients</a>
+      <a class="nav-link" routerLink="/rendezvous" routerLinkActive="active">Rendez-vous</a>
+      <button class="btn btn-sm btn-light ms-2" (click)="logout()">Deconnexion</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <router-outlet></router-outlet>
+</main>
